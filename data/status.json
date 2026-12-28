@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T19:30:17+09:00",
-  "generatedLabel": "2026-12-28 19:30",
+  "generatedAt": "2026-12-29T05:59:47+09:00",
+  "generatedLabel": "2026-12-29 05:59",
   "sourceNote": "GitHub 공개 API 실제 조회 + 오늘 작업 기록 기준 (비공개·개인 정보 제외)",
   "projects": [
     {
@@ -111,12 +111,12 @@
       "worker": "auto",
       "title": "황금봉 고속 스캔 — 장중 5분마다 자동 실행",
       "summary": "장이 열려 있는 동안 5분마다 황금봉 신호를 다시 스캔하고 결과를 K-Market에 올립니다.",
-      "updatedLabel": "2026-12-28 19:07",
-      "statusLabel": "오늘 성공 32회",
+      "updatedLabel": "2026-12-29 02:18",
+      "statusLabel": "오늘 성공 0회",
       "steps": [
-        "장중 5분 주기로 황금봉 신호를 스캔합니다 — 오늘 성공 32회 확인",
+        "장중 5분 주기로 황금봉 신호를 스캔합니다 — 오늘 성공 0회 확인",
         "가격·거래량 데이터를 오늘 여러 차례 갱신해 스캔 기준을 최신으로 맞췄습니다",
-        "최근 스캔 결과를 저장소에 반영했습니다 (9588f37 · 2026-12-28 19:07)",
+        "최근 스캔 결과를 저장소에 반영했습니다 (b662fda · 2026-12-29 02:18)",
         "GitHub Pages 배포가 정상 완료되어 사이트에 바로 보입니다"
       ],
       "links": [
@@ -126,11 +126,11 @@
         },
         {
           "label": "실행 기록 보기",
-          "url": "https://github.com/Kingtaewook/k-market/actions/runs/52272504329"
+          "url": "https://github.com/Kingtaewook/k-market/actions/runs/52349659378"
         },
         {
           "label": "최근 스캔 커밋",
-          "url": "https://github.com/Kingtaewook/k-market/commit/9588f372622dbe0cb04df0103311d6f841e56f04"
+          "url": "https://github.com/Kingtaewook/k-market/commit/b662fdabe64f35f099dc20dc2d5131aa0cd37dba"
         }
       ]
     },
@@ -139,14 +139,14 @@
       "project": "k-market",
       "group": "request",
       "worker": "pickle",
-      "title": "주가 데이터 갱신 실패 3건 — 원인 확인 부탁",
-      "summary": "오늘 '주가 데이터 자동 갱신'이 3번 실패했습니다. 다음 정기 실행이 자동으로 다시 시도하지만, 같은 원인이 반복되는지 확인이 필요합니다.",
+      "title": "주가 데이터 갱신 실패 0건 — 원인 확인 부탁",
+      "summary": "오늘 '주가 데이터 자동 갱신'이 모두 성공했습니다. 실패가 다시 생기면 여기서 알려 드립니다.",
       "updatedLabel": "2026-12-28 11:32",
-      "statusLabel": "확인 대기",
+      "statusLabel": "정상",
       "steps": [
-        "오늘 '주가 데이터 자동 갱신' 집계 — 성공 11 · 실패 3 · 취소 4 · 진행 중 0",
-        "같은 시간대 중복 실행은 자동 취소(4건)되어 5분 스캔에는 영향이 없습니다",
-        "실패 3건의 오류 메시지를 아직 보지 못했습니다 — 실행 기록에서 확인이 필요합니다",
+        "오늘 '주가 데이터 자동 갱신' 집계 — 성공 0 · 실패 0 · 취소 0 · 진행 중 0",
+        "같은 시간대 중복 실행은 자동 취소(0건)되어 5분 스캔에는 영향이 없습니다",
+        "실패 없이 지나갔습니다 — 다음 정기 실행도 같은 흐름으로 돕니다",
         "확인이 끝나면 다음 5분 스캔부터 정상 여부를 다시 봅니다"
       ],
       "links": [
@@ -475,52 +475,38 @@
       "siteUrl": "https://kingtaewook.github.io/k-market/",
       "private": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-28 19:07",
+      "pushedAt": "2026-12-29 02:18",
       "latestCommit": {
-        "sha": "9588f37",
-        "message": "test(v55): 스모크 테스트 버전 표기 v55 (index.html ?v=55 · kmarket-v55)",
-        "date": "2026-12-28 19:07",
-        "url": "https://github.com/Kingtaewook/k-market/commit/9588f372622dbe0cb04df0103311d6f841e56f04"
+        "sha": "b662fda",
+        "message": "feat(v57): 영문 혼합 종목코드(0015S0 페스카로) + 비교군(+12%·500억↑ 근사) + 장중 포착 이력/현재 유지 분리",
+        "date": "2026-12-29 02:18",
+        "url": "https://github.com/Kingtaewook/k-market/commit/b662fdabe64f35f099dc20dc2d5131aa0cd37dba"
       },
       "latestRun": {
-        "name": "pages build and deployment",
+        "name": "보라봉 통합검색 (수동)",
         "status": "completed",
-        "conclusion": "success",
-        "updatedAt": "12-28 19:07",
-        "url": "https://github.com/Kingtaewook/k-market/actions/runs/52272504329"
+        "conclusion": "cancelled",
+        "updatedAt": "12-29 03:20",
+        "url": "https://github.com/Kingtaewook/k-market/actions/runs/52349659378"
       },
       "todayRuns": {
-        "total": 100,
-        "success": 89,
-        "failure": 4,
-        "cancelled": 7,
+        "total": 5,
+        "success": 4,
+        "failure": 0,
+        "cancelled": 1,
         "running": 0
       },
       "todayByName": {
-        "pages build and deployment": {
-          "total": 46,
-          "success": 43,
-          "failure": 0,
-          "cancelled": 3,
-          "running": 0
-        },
-        "조건 검색 (눌림목)": {
+        "보라봉 통합검색 (수동)": {
           "total": 1,
-          "success": 1,
+          "success": 0,
           "failure": 0,
-          "cancelled": 0,
+          "cancelled": 1,
           "running": 0
         },
-        "주가 데이터 자동 갱신": {
-          "total": 18,
-          "success": 11,
-          "failure": 3,
-          "cancelled": 4,
-          "running": 0
-        },
-        "⚡ 황금봉 고속 스캔 (장중 5분마다)": {
-          "total": 32,
-          "success": 32,
+        "pages build and deployment": {
+          "total": 2,
+          "success": 2,
           "failure": 0,
           "cancelled": 0,
           "running": 0
@@ -536,13 +522,6 @@
           "total": 1,
           "success": 1,
           "failure": 0,
-          "cancelled": 0,
-          "running": 0
-        },
-        "큰 체결 집계 (장중 실시간)": {
-          "total": 1,
-          "success": 0,
-          "failure": 1,
           "cancelled": 0,
           "running": 0
         }
@@ -598,28 +577,13 @@
         "url": "https://github.com/Kingtaewook/morning-radar/actions/runs/52208898841"
       },
       "todayRuns": {
-        "total": 2,
-        "success": 2,
+        "total": 0,
+        "success": 0,
         "failure": 0,
         "cancelled": 0,
         "running": 0
       },
-      "todayByName": {
-        "pages build and deployment": {
-          "total": 1,
-          "success": 1,
-          "failure": 0,
-          "cancelled": 0,
-          "running": 0
-        },
-        "daily-morning": {
-          "total": 1,
-          "success": 1,
-          "failure": 0,
-          "cancelled": 0,
-          "running": 0
-        }
-      }
+      "todayByName": {}
     },
     "benefit-radar": {
       "fullName": "Kingtaewook/benefit-radar",
@@ -642,28 +606,13 @@
         "url": "https://github.com/Kingtaewook/benefit-radar/actions/runs/52208333305"
       },
       "todayRuns": {
-        "total": 2,
-        "success": 2,
+        "total": 0,
+        "success": 0,
         "failure": 0,
         "cancelled": 0,
         "running": 0
       },
-      "todayByName": {
-        "pages build and deployment": {
-          "total": 1,
-          "success": 1,
-          "failure": 0,
-          "cancelled": 0,
-          "running": 0
-        },
-        "daily-radar": {
-          "total": 1,
-          "success": 1,
-          "failure": 0,
-          "cancelled": 0,
-          "running": 0
-        }
-      }
+      "todayByName": {}
     },
     "agent-room": {
       "fullName": "Kingtaewook/agent-room",
@@ -707,8 +656,8 @@
   "routines": [
     {
       "name": "황금봉 고속 스캔 (5분)",
-      "state": "ok",
-      "text": "오늘 성공 32회 · 최근 12-28 19:07"
+      "state": "warn",
+      "text": "오늘 성공 0회 · 최근 12-29 03:20"
     },
     {
       "name": "황금봉 알림 루틴",
@@ -750,9 +699,9 @@
       "id": "actions",
       "label": "GitHub Actions",
       "type": "real",
-      "value": 89,
-      "state": "warn",
-      "text": "오늘 104회 · 성공 93 · 실패 4"
+      "value": 80,
+      "state": "ok",
+      "text": "오늘 5회 · 성공 4 · 실패 0"
     },
     {
       "id": "collect",
@@ -779,8 +728,8 @@
     "ondalPostLimit": 3,
     "archiveCount": 143,
     "nextPostAt": "11:23",
-    "actionsTotal": 104,
-    "actionsSuccess": 93,
-    "actionsFailure": 4
+    "actionsTotal": 5,
+    "actionsSuccess": 4,
+    "actionsFailure": 0
   }
 }
