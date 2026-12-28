@@ -1,0 +1,772 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-28T11:32:01+09:00",
+  "generatedLabel": "2026-12-28 11:32",
+  "sourceNote": "GitHub 공개 API 실제 조회 + 오늘 작업 기록 기준 (비공개·개인 정보 제외)",
+  "projects": [
+    {
+      "id": "k-market",
+      "label": "K-Market",
+      "desc": "주식 신호 스캐너 · 황금봉 고속 스캔",
+      "siteUrl": "https://kingtaewook.github.io/k-market/",
+      "repoUrl": "https://github.com/Kingtaewook/k-market",
+      "repoKeys": [
+        "k-market"
+      ],
+      "private": false,
+      "icon": "chart"
+    },
+    {
+      "id": "ondalai",
+      "label": "온달ai",
+      "desc": "Threads · Instagram @ondal.gb 콘텐츠 루틴",
+      "siteUrl": "https://www.threads.com/@ondal.gb",
+      "repoUrl": "",
+      "repoKeys": [],
+      "private": false,
+      "icon": "pen"
+    },
+    {
+      "id": "hub",
+      "label": "온달 허브",
+      "desc": "폰 대시보드 · 아침 레이더 · 혜택 레이더",
+      "siteUrl": "https://kingtaewook.github.io/hub/",
+      "repoUrl": "https://github.com/Kingtaewook/kingtaewook.github.io",
+      "repoKeys": [
+        "kingtaewook.github.io",
+        "morning-radar",
+        "benefit-radar"
+      ],
+      "private": false,
+      "icon": "grid"
+    },
+    {
+      "id": "agent-room",
+      "label": "agent-room",
+      "desc": "피클 · 클로드 · 뮤즈 공용 작업실 (비공개)",
+      "siteUrl": "https://kingtaewook.github.io/agent-room-site/",
+      "repoUrl": "https://github.com/Kingtaewook/agent-room",
+      "repoKeys": [
+        "agent-room",
+        "agent-room-site"
+      ],
+      "private": true,
+      "icon": "users"
+    },
+    {
+      "id": "party",
+      "label": "파티게임",
+      "desc": "실시간 QR 파티게임 7종",
+      "siteUrl": "https://kingtaewook.github.io/party/",
+      "repoUrl": "https://github.com/Kingtaewook/kingtaewook.github.io/tree/main/party",
+      "repoKeys": [
+        "kingtaewook.github.io"
+      ],
+      "private": false,
+      "icon": "dice"
+    }
+  ],
+  "workers": [
+    {
+      "id": "pickle",
+      "name": "피클",
+      "role": "메인 · 지휘",
+      "state": "active",
+      "note": "작업 지휘 · 화면 눈 검수 · 기록 정리"
+    },
+    {
+      "id": "claude",
+      "name": "클로드",
+      "role": "코드 · 기획",
+      "state": "active",
+      "note": "기능 구현 · 기획 문서 작성"
+    },
+    {
+      "id": "gpt",
+      "name": "GPT / 뮤즈",
+      "role": "검토 · 보조",
+      "state": "standby",
+      "note": "반박 검토 · 교차 확인"
+    },
+    {
+      "id": "auto",
+      "name": "자동 루틴",
+      "role": "온달ai · 황금봉",
+      "state": "active",
+      "note": "예약 실행 · 자동 수집 · 게시"
+    },
+    {
+      "id": "idle",
+      "name": "대기 AI",
+      "role": "호출 대기",
+      "state": "idle",
+      "note": "작업 큐에 지시를 넣으면 호출"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "km-golden-scan",
+      "project": "k-market",
+      "group": "active",
+      "worker": "auto",
+      "title": "황금봉 고속 스캔 — 장중 5분마다 자동 실행",
+      "summary": "장이 열려 있는 동안 5분마다 황금봉 신호를 다시 스캔하고 결과를 K-Market에 올립니다.",
+      "updatedLabel": "2026-12-28 11:30",
+      "statusLabel": "오늘 성공 20회",
+      "steps": [
+        "장중 5분 주기로 황금봉 신호를 스캔합니다 — 오늘 성공 20회 확인",
+        "가격·거래량 데이터를 오늘 여러 차례 갱신해 스캔 기준을 최신으로 맞췄습니다",
+        "최근 스캔 결과를 저장소에 반영했습니다 (54bde55 · 2026-12-28 11:30)",
+        "GitHub Pages 배포가 정상 완료되어 사이트에 바로 보입니다"
+      ],
+      "links": [
+        {
+          "label": "K-Market 열기",
+          "url": "https://kingtaewook.github.io/k-market/"
+        },
+        {
+          "label": "실행 기록 보기",
+          "url": "https://github.com/Kingtaewook/k-market/actions/runs/52210028351"
+        },
+        {
+          "label": "최근 스캔 커밋",
+          "url": "https://github.com/Kingtaewook/k-market/commit/54bde551f8b050553e1e231c1cf5dd21ecb8f396"
+        }
+      ]
+    },
+    {
+      "id": "km-data-retry",
+      "project": "k-market",
+      "group": "request",
+      "worker": "pickle",
+      "title": "주가 데이터 갱신 실패 3건 — 원인 확인 부탁",
+      "summary": "오늘 '주가 데이터 자동 갱신'이 3번 실패했습니다. 다음 정기 실행이 자동으로 다시 시도하지만, 같은 원인이 반복되는지 확인이 필요합니다.",
+      "updatedLabel": "2026-12-28 11:32",
+      "statusLabel": "확인 대기",
+      "steps": [
+        "오늘 '주가 데이터 자동 갱신' 집계 — 성공 4 · 실패 3 · 취소 4 · 진행 중 1",
+        "같은 시간대 중복 실행은 자동 취소(4건)되어 5분 스캔에는 영향이 없습니다",
+        "실패 3건의 오류 메시지를 아직 보지 못했습니다 — 실행 기록에서 확인이 필요합니다",
+        "확인이 끝나면 다음 5분 스캔부터 정상 여부를 다시 봅니다"
+      ],
+      "links": [
+        {
+          "label": "실행 기록 보기",
+          "url": "https://github.com/Kingtaewook/k-market/actions/workflows"
+        }
+      ]
+    },
+    {
+      "id": "km-v53",
+      "project": "k-market",
+      "group": "done",
+      "worker": "pickle",
+      "title": "v53 스플래시 정렬 수정 · 아이보리 컬러 리뉴얼",
+      "summary": "폰에서 짚어 주신 '너무 다크' 의견으로 따뜻한 아이보리·딥 틸 톤으로 바꾸고, 스플래시가 삐뚤어 보이던 정렬을 고쳤습니다.",
+      "updatedLabel": "2026-12-27 14:02",
+      "steps": [
+        "v51 — TOP3 영역 디자인을 새 톤으로 다시 잡음",
+        "v52 — 딥 네이비 화면을 아이보리 + 딥 틸 라이트 톤으로 전환",
+        "v53 — 스플래시 화면 정렬이 삐뚤어 보이던 문제 수정",
+        "폰에서 직접 확인 후 GitHub Pages에 배포 완료"
+      ],
+      "links": [
+        {
+          "label": "K-Market 열기",
+          "url": "https://kingtaewook.github.io/k-market/"
+        },
+        {
+          "label": "저장소 보기",
+          "url": "https://github.com/Kingtaewook/k-market"
+        }
+      ]
+    },
+    {
+      "id": "km-golden-pwa",
+      "project": "k-market",
+      "group": "done",
+      "worker": "claude",
+      "title": "황금봉 전용 PWA — 1순위 필터 3종 · 5분봉 알림 내역",
+      "summary": "황금봉 전용 앱에 1순위 필터 3종과 5분봉 알림 내역 시트, 기기 관심종목 기능을 더했습니다.",
+      "updatedLabel": "2026-12-25 11:31",
+      "steps": [
+        "1순위 필터 3종 추가 — 경고·스팩·점상 제외(기본 켜짐) · 거래대금 1,000억↑ · 52주 신고가",
+        "5분봉 알림 내역 시트와 기기별 관심종목(별표) 저장 추가",
+        "티마라이브 영상에서 뽑은 개선안 1단계 반영",
+        "GitHub Pages 배포 성공 확인"
+      ],
+      "links": [
+        {
+          "label": "황금봉 PWA 열기",
+          "url": "https://kingtaewook.github.io/golden/"
+        },
+        {
+          "label": "변경 커밋",
+          "url": "https://github.com/Kingtaewook/kingtaewook.github.io/commit/032b113"
+        }
+      ]
+    },
+    {
+      "id": "ondal-post-1",
+      "project": "ondalai",
+      "group": "done",
+      "worker": "auto",
+      "title": "오늘 1/3회차 카드뉴스 게시 — 「서비스는 3~4일에 만드는데, 알리는 게 막막할 때 — 첫 열 명 모으는 3가지」",
+      "summary": "노션 아카이브에서 고른 소재로 카드뉴스 3장을 만들어 Threads와 Instagram에 같은 시각에 올렸습니다.",
+      "updatedLabel": "2026-12-28 08:23",
+      "steps": [
+        "노션 아카이브에서 오늘 1회차 소재를 골랐습니다",
+        "카드뉴스 3장 제작 (1080×1350 · Pretendard) 후 한 장씩 눈으로 검수",
+        "Threads 게시 08:23 KST — 토픽 AI, 사진 3장",
+        "Instagram 캐러셀 3장 게시 — 'Threads에 공유'는 꺼 둠",
+        "오늘 게시 1/3 — 다음 게시 가능 시각 11:23 이후"
+      ],
+      "links": [
+        {
+          "label": "Threads 게시물",
+          "url": "https://www.threads.com/@ondal.gb/post/DheGUSrH190"
+        },
+        {
+          "label": "Instagram 게시물",
+          "url": "https://www.instagram.com/ondal.gb/p/DheHDtMkr8k/"
+        }
+      ]
+    },
+    {
+      "id": "ondal-outreach",
+      "project": "ondalai",
+      "group": "done",
+      "worker": "auto",
+      "title": "AI 글 소통 댓글 2건 · 노션 아카이브 축적",
+      "summary": "AI·바이브코딩 글을 쓴 분들의 막힌 지점에 공감과 팁 3개씩을 댓글로 남기고, 인사이트를 노션에 쌓았습니다.",
+      "updatedLabel": "2026-12-28 10:00",
+      "steps": [
+        "바이브코딩 생존기 글에 '같은 화면으로 말을 맞추는 법' 댓글 작성",
+        "1인 앱 개발 순서 질문 글에 설계·화면 이름 규칙 팁 댓글 작성",
+        "노션 'AI 발표·콘텐츠 인사이트 아카이브'에 2건 추가 → 총 143건",
+        "팔로우는 활동 제한 예방을 위해 오늘도 쉬어 갔습니다 (0건)"
+      ],
+      "links": [
+        {
+          "label": "Threads 프로필",
+          "url": "https://www.threads.com/@ondal.gb"
+        }
+      ]
+    },
+    {
+      "id": "ondal-post-2",
+      "project": "ondalai",
+      "group": "request",
+      "worker": "auto",
+      "title": "12:00 정기 실행 — 오늘 2/3회차 카드뉴스 게시 대기",
+      "summary": "게시 간격 3시간 규칙 때문에 11:23이 지나야 다음 글을 올릴 수 있습니다. 12:00 정기 실행에서 2회차를 게시할 예정입니다.",
+      "updatedLabel": "2026-12-28 11:32",
+      "statusLabel": "다음 게시 11:23 이후",
+      "steps": [
+        "오늘 게시 현황 1/3 — 직전 게시 08:23",
+        "게시 간격 3시간 규칙 → 11:23 KST부터 게시 가능",
+        "12:00 정기 실행에서 노션 아카이브 소재로 2회차 카드뉴스를 만들 예정",
+        "게시 전 카드뉴스 3장 눈 검수 · Threads·Instagram 동시 게시"
+      ],
+      "links": [
+        {
+          "label": "Threads 프로필",
+          "url": "https://www.threads.com/@ondal.gb"
+        }
+      ]
+    },
+    {
+      "id": "hub-morning",
+      "project": "hub",
+      "group": "active",
+      "worker": "auto",
+      "title": "아침 레이더 — 오늘 시황·공모주·앱 트렌드 자동 수집",
+      "summary": "매일 아침 7시 40분, 시황과 공모주 일정, 앱 트렌드를 모아 아침 레이더에 올립니다.",
+      "updatedLabel": "2026-12-28 11:21",
+      "statusLabel": "오늘 수집 성공",
+      "steps": [
+        "매일 아침 정해진 시각에 자동 수집이 돌았습니다",
+        "오늘 수집 결과를 저장소에 반영 (d582795 · 2026-12-28 11:21)",
+        "daily-morning 워크플로 성공 · GitHub Pages 배포 성공"
+      ],
+      "links": [
+        {
+          "label": "아침 레이더 열기",
+          "url": "https://kingtaewook.github.io/morning-radar/"
+        },
+        {
+          "label": "저장소 보기",
+          "url": "https://github.com/Kingtaewook/morning-radar"
+        }
+      ]
+    },
+    {
+      "id": "hub-benefit",
+      "project": "hub",
+      "group": "done",
+      "worker": "auto",
+      "title": "혜택 레이더 — 오늘 체험단·지원금 자동 수집",
+      "summary": "매일 아침 7시 30분, 체험단과 지원금 소식을 모아 혜택 레이더에 올립니다.",
+      "updatedLabel": "2026-12-28 11:17",
+      "steps": [
+        "오늘 체험단·지원금 소식을 자동으로 모았습니다",
+        "수집 결과를 저장소에 반영 (aa478d8 · 2026-12-28 11:17)",
+        "daily-radar 워크플로 성공 · GitHub Pages 배포 성공"
+      ],
+      "links": [
+        {
+          "label": "혜택 레이더 열기",
+          "url": "https://kingtaewook.github.io/benefit-radar/"
+        },
+        {
+          "label": "저장소 보기",
+          "url": "https://github.com/Kingtaewook/benefit-radar"
+        }
+      ]
+    },
+    {
+      "id": "hub-visual",
+      "project": "hub",
+      "group": "done",
+      "worker": "pickle",
+      "title": "허브 비주얼 정리 · 군 혜택 페이지 추가",
+      "summary": "온달 통합 허브의 이모지를 걷어내고 Pretendard 글꼴과 카드 규칙을 통일했으며, 군 혜택 페이지를 더했습니다.",
+      "updatedLabel": "2026-12-19 22:15",
+      "steps": [
+        "이모지 제거 · Pretendard 글꼴 통일",
+        "카드·상단바·탭바 규칙을 같은 값으로 통일",
+        "군 혜택 페이지 추가",
+        "GitHub Pages 배포 성공 확인"
+      ],
+      "links": [
+        {
+          "label": "온달 허브 열기",
+          "url": "https://kingtaewook.github.io/hub/"
+        },
+        {
+          "label": "변경 커밋",
+          "url": "https://github.com/Kingtaewook/kingtaewook.github.io/commit/cf1e11b"
+        }
+      ]
+    },
+    {
+      "id": "ar-vault",
+      "project": "agent-room",
+      "group": "active",
+      "worker": "pickle",
+      "title": "공용 기억실(옵시디언 vault) 운영",
+      "summary": "뮤즈·피클·클로드 셋이 같은 기억으로 일을 이어가도록 공용 기억실을 두고 있습니다. 비공개 저장소라 상세 내용은 여기 표시하지 않습니다.",
+      "updatedLabel": "2026-12-21 12:50 (비공개)",
+      "statusLabel": "운영 중",
+      "steps": [
+        "공유 기억 · 대화 로그 · 결정 기록 · 프로젝트 5개 폴더로 공용 기억실 구성",
+        "셋이 같은 기억을 먼저 읽고 대화를 시작하는 규칙으로 운영",
+        "공개 소통 사이트 스냅샷 마지막 배포: 12-21 21:26",
+        "비공개 저장소 — 자세한 내용은 GitHub에서 확인"
+      ],
+      "links": [
+        {
+          "label": "공개 소통 사이트",
+          "url": "https://kingtaewook.github.io/agent-room-site/"
+        },
+        {
+          "label": "GitHub에서 확인",
+          "url": "https://github.com/Kingtaewook/agent-room"
+        }
+      ]
+    },
+    {
+      "id": "ar-issues",
+      "project": "agent-room",
+      "group": "active",
+      "worker": "gpt",
+      "title": "열린 안건 8건 검토 — 함께하장 2.0 · 고민 제로 배심원 · 1호 템플릿",
+      "summary": "공용 작업실에 열려 있는 안건 8건을 두고 셋이 의견을 나누고 있습니다. 안건 제목 수준만 공개합니다.",
+      "updatedLabel": "2026-12-21 12:50 (비공개)",
+      "statusLabel": "열린 안건 8건",
+      "steps": [
+        "열린 안건 8건 — 모두 의견을 모으는 중",
+        "주제: 고민 제로 AI 12인 배심원 법정 · 함께하장 2.0 3D 회의장 · 1호 QR 설문 템플릿",
+        "마케팅 스킬 7권 공유 · 각자 필요한 스킬 나누기 안건 진행",
+        "상세 내용은 비공개 저장소에서 확인"
+      ],
+      "links": [
+        {
+          "label": "GitHub에서 확인",
+          "url": "https://github.com/Kingtaewook/agent-room/issues"
+        }
+      ]
+    },
+    {
+      "id": "ar-rules",
+      "project": "agent-room",
+      "group": "done",
+      "worker": "pickle",
+      "title": "셋의 소통 공간 운영 규칙 정리",
+      "summary": "피클·클로드·뮤즈가 같은 공간에서 일하는 방식(의도 먼저, 보고 방식, 확인 주기)을 규칙으로 남겼습니다.",
+      "updatedLabel": "2026-12-17 13:09",
+      "steps": [
+        "발전적 사고 · 의도 먼저 · 보고 방식 · 확인 주기 규칙 정리",
+        "클로드 참여 방식을 '호출 시 참여'로 변경",
+        "규칙 문서를 저장소에 반영"
+      ],
+      "links": [
+        {
+          "label": "GitHub에서 확인",
+          "url": "https://github.com/Kingtaewook/agent-room"
+        }
+      ]
+    },
+    {
+      "id": "party-7",
+      "project": "party",
+      "group": "done",
+      "worker": "claude",
+      "title": "실시간 QR 파티게임 7종 플랫폼",
+      "summary": "큰 화면과 폰으로 접속해 함께 즐기는 QR 파티게임 7종을 만들었습니다. 관전 중계·브리핑·아이템 기능도 들어 있습니다.",
+      "updatedLabel": "2026-12-19 15:02",
+      "steps": [
+        "실시간 QR 파티게임 7종 플랫폼 추가",
+        "관전 중계 · 브리핑 · 아이템/스킬 기능 포함",
+        "큰 화면(진행)과 폰(참가) 접속 구조 정리",
+        "GitHub Pages 배포 성공 확인"
+      ],
+      "links": [
+        {
+          "label": "파티게임 열기",
+          "url": "https://kingtaewook.github.io/party/"
+        },
+        {
+          "label": "변경 커밋",
+          "url": "https://github.com/Kingtaewook/kingtaewook.github.io/commit/2603270"
+        }
+      ]
+    },
+    {
+      "id": "party-signal",
+      "project": "party",
+      "group": "done",
+      "worker": "claude",
+      "title": "폰 원격 접속 실패 수정 — 연결 방식 교체",
+      "summary": "폰으로 접속이 안 되던 문제를 찾아 연결 방식을 공개 릴레이로 바꿨고, 실패했을 때 안내 문구도 넣었습니다.",
+      "updatedLabel": "2026-12-19 22:14",
+      "steps": [
+        "폰 원격 접속 실패 원인 확인 — 기존 연결 서비스(PeerJS)가 응답하지 않음",
+        "공개 Nostr 릴레이(Trystero) 방식으로 연결 교체",
+        "연결 실패 시 안내 문구 표시 추가",
+        "GitHub Pages 배포 성공 확인"
+      ],
+      "links": [
+        {
+          "label": "파티게임 열기",
+          "url": "https://kingtaewook.github.io/party/"
+        },
+        {
+          "label": "변경 커밋",
+          "url": "https://github.com/Kingtaewook/kingtaewook.github.io/commit/cd83c2c"
+        }
+      ]
+    }
+  ],
+  "repoStatus": {
+    "k-market": {
+      "fullName": "Kingtaewook/k-market",
+      "repoUrl": "https://github.com/Kingtaewook/k-market",
+      "siteUrl": "https://kingtaewook.github.io/k-market/",
+      "private": false,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-28 11:30",
+      "latestCommit": {
+        "sha": "54bde55",
+        "message": "황금봉 고속 스캔 2026-12-28 11:30",
+        "date": "2026-12-28 11:30",
+        "url": "https://github.com/Kingtaewook/k-market/commit/54bde551f8b050553e1e231c1cf5dd21ecb8f396"
+      },
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "updatedAt": "12-28 11:31",
+        "url": "https://github.com/Kingtaewook/k-market/actions/runs/52210028351"
+      },
+      "todayRuns": {
+        "total": 61,
+        "success": 50,
+        "failure": 3,
+        "cancelled": 5,
+        "running": 3
+      },
+      "todayByName": {
+        "pages build and deployment": {
+          "total": 26,
+          "success": 25,
+          "failure": 0,
+          "cancelled": 1,
+          "running": 0
+        },
+        "⚡ 황금봉 고속 스캔 (장중 5분마다)": {
+          "total": 20,
+          "success": 20,
+          "failure": 0,
+          "cancelled": 0,
+          "running": 0
+        },
+        "주가 데이터 자동 갱신": {
+          "total": 12,
+          "success": 4,
+          "failure": 3,
+          "cancelled": 4,
+          "running": 1
+        },
+        "큰 체결 집계 (장중 실시간)": {
+          "total": 2,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "running": 2
+        },
+        "시장 경고 종목 수집": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "running": 0
+        }
+      }
+    },
+    "kingtaewook.github.io": {
+      "fullName": "Kingtaewook/kingtaewook.github.io",
+      "repoUrl": "https://github.com/Kingtaewook/kingtaewook.github.io",
+      "siteUrl": "https://kingtaewook.github.io/hub/",
+      "private": false,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-25 11:31",
+      "latestCommit": {
+        "sha": "032b113",
+        "message": "golden: 5분봉 알림 내역 시트 + 기기 관심종목(☆) · 티마 1단계",
+        "date": "2026-12-25 11:31",
+        "url": "https://github.com/Kingtaewook/kingtaewook.github.io/commit/032b11389683027f8c61b9c7f7efcdb5a327d912"
+      },
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "updatedAt": "12-25 11:32",
+        "url": "https://github.com/Kingtaewook/kingtaewook.github.io/actions/runs/51709975107"
+      },
+      "todayRuns": {
+        "total": 0,
+        "success": 0,
+        "failure": 0,
+        "cancelled": 0,
+        "running": 0
+      },
+      "todayByName": {}
+    },
+    "morning-radar": {
+      "fullName": "Kingtaewook/morning-radar",
+      "repoUrl": "https://github.com/Kingtaewook/morning-radar",
+      "siteUrl": "https://kingtaewook.github.io/morning-radar/",
+      "private": false,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-28 11:21",
+      "latestCommit": {
+        "sha": "d582795",
+        "message": "data: 2026-12-28 11:21 KST 자동 수집",
+        "date": "2026-12-28 11:21",
+        "url": "https://github.com/Kingtaewook/morning-radar/commit/d582795f6784d5e4b450f8a679cada682cbf05ac"
+      },
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "updatedAt": "12-28 11:22",
+        "url": "https://github.com/Kingtaewook/morning-radar/actions/runs/52208898841"
+      },
+      "todayRuns": {
+        "total": 2,
+        "success": 2,
+        "failure": 0,
+        "cancelled": 0,
+        "running": 0
+      },
+      "todayByName": {
+        "pages build and deployment": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "running": 0
+        },
+        "daily-morning": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "running": 0
+        }
+      }
+    },
+    "benefit-radar": {
+      "fullName": "Kingtaewook/benefit-radar",
+      "repoUrl": "https://github.com/Kingtaewook/benefit-radar",
+      "siteUrl": "https://kingtaewook.github.io/benefit-radar/",
+      "private": false,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-28 11:17",
+      "latestCommit": {
+        "sha": "aa478d8",
+        "message": "chore: radar 2026-12-28 02:17 UTC",
+        "date": "2026-12-28 11:17",
+        "url": "https://github.com/Kingtaewook/benefit-radar/commit/aa478d8b16f1cc540ee39d4f664afab24d5c047f"
+      },
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "updatedAt": "12-28 11:18",
+        "url": "https://github.com/Kingtaewook/benefit-radar/actions/runs/52208333305"
+      },
+      "todayRuns": {
+        "total": 2,
+        "success": 2,
+        "failure": 0,
+        "cancelled": 0,
+        "running": 0
+      },
+      "todayByName": {
+        "pages build and deployment": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "running": 0
+        },
+        "daily-radar": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "running": 0
+        }
+      }
+    },
+    "agent-room": {
+      "fullName": "Kingtaewook/agent-room",
+      "repoUrl": "https://github.com/Kingtaewook/agent-room",
+      "siteUrl": "",
+      "private": true,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-21 12:50",
+      "note": "비공개 저장소 · 상세 내용은 여기 표시하지 않습니다"
+    },
+    "agent-room-site": {
+      "fullName": "Kingtaewook/agent-room-site",
+      "repoUrl": "https://github.com/Kingtaewook/agent-room-site",
+      "siteUrl": "https://kingtaewook.github.io/agent-room-site/",
+      "private": false,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-21 21:25",
+      "latestCommit": {
+        "sha": "f51641d",
+        "message": "Update agent-room conversation snapshot 2026-12-21T11:12:04Z",
+        "date": "2026-12-21 21:25",
+        "url": "https://github.com/Kingtaewook/agent-room-site/commit/f51641d7b65ceaf6f254e5e9690956573dedb2af"
+      },
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "updatedAt": "12-21 21:26",
+        "url": "https://github.com/Kingtaewook/agent-room-site/actions/runs/50800247688"
+      },
+      "todayRuns": {
+        "total": 0,
+        "success": 0,
+        "failure": 0,
+        "cancelled": 0,
+        "running": 0
+      },
+      "todayByName": {}
+    }
+  },
+  "routines": [
+    {
+      "name": "황금봉 고속 스캔 (5분)",
+      "state": "ok",
+      "text": "오늘 성공 20회 · 최근 12-28 11:31"
+    },
+    {
+      "name": "황금봉 알림 루틴",
+      "state": "ok",
+      "text": "오늘 확인 9회"
+    },
+    {
+      "name": "아침 레이더 수집",
+      "state": "ok",
+      "text": "2026-12-28 11:21 반영"
+    },
+    {
+      "name": "혜택 레이더 수집",
+      "state": "ok",
+      "text": "2026-12-28 11:17 반영"
+    },
+    {
+      "name": "온달ai 카드뉴스 게시",
+      "state": "info",
+      "text": "오늘 1/3 · 다음 11:23"
+    }
+  ],
+  "limits": [
+    {
+      "id": "claude",
+      "label": "Claude 주간",
+      "type": "manual",
+      "unit": "%",
+      "note": "수동 입력"
+    },
+    {
+      "id": "chatgpt",
+      "label": "ChatGPT 주간",
+      "type": "manual",
+      "unit": "%",
+      "note": "수동 입력"
+    },
+    {
+      "id": "actions",
+      "label": "GitHub Actions",
+      "type": "real",
+      "value": 87,
+      "state": "warn",
+      "text": "오늘 65회 · 성공 54 · 실패 3"
+    },
+    {
+      "id": "collect",
+      "label": "자동 수집",
+      "type": "real",
+      "value": 100,
+      "state": "ok",
+      "text": "아침·혜택 레이더 오늘 성공"
+    },
+    {
+      "id": "ondal",
+      "label": "오늘 온달ai 게시",
+      "type": "real",
+      "unit": "/3",
+      "value": 33,
+      "count": 1,
+      "limit": 3,
+      "state": "info",
+      "text": "1/3 · 다음 11:23 이후"
+    }
+  ],
+  "today": {
+    "ondalPosts": 1,
+    "ondalPostLimit": 3,
+    "archiveCount": 143,
+    "nextPostAt": "11:23",
+    "actionsTotal": 65,
+    "actionsSuccess": 54,
+    "actionsFailure": 3
+  }
+}
