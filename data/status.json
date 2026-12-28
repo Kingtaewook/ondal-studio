@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T11:41:03+09:00",
-  "generatedLabel": "2026-12-28 11:41",
+  "generatedAt": "2026-12-28T11:44:35+09:00",
+  "generatedLabel": "2026-12-28 11:44",
   "sourceNote": "GitHub 공개 API 실제 조회 + 오늘 작업 기록 기준 (비공개·개인 정보 제외)",
   "projects": [
     {
@@ -111,12 +111,12 @@
       "worker": "auto",
       "title": "황금봉 고속 스캔 — 장중 5분마다 자동 실행",
       "summary": "장이 열려 있는 동안 5분마다 황금봉 신호를 다시 스캔하고 결과를 K-Market에 올립니다.",
-      "updatedLabel": "2026-12-28 11:30",
-      "statusLabel": "오늘 성공 20회",
+      "updatedLabel": "2026-12-28 11:41",
+      "statusLabel": "오늘 성공 21회",
       "steps": [
-        "장중 5분 주기로 황금봉 신호를 스캔합니다 — 오늘 성공 20회 확인",
+        "장중 5분 주기로 황금봉 신호를 스캔합니다 — 오늘 성공 21회 확인",
         "가격·거래량 데이터를 오늘 여러 차례 갱신해 스캔 기준을 최신으로 맞췄습니다",
-        "최근 스캔 결과를 저장소에 반영했습니다 (54bde55 · 2026-12-28 11:30)",
+        "최근 스캔 결과를 저장소에 반영했습니다 (30b6bfb · 2026-12-28 11:41)",
         "GitHub Pages 배포가 정상 완료되어 사이트에 바로 보입니다"
       ],
       "links": [
@@ -126,11 +126,11 @@
         },
         {
           "label": "실행 기록 보기",
-          "url": "https://github.com/Kingtaewook/k-market/actions/runs/52211151737"
+          "url": "https://github.com/Kingtaewook/k-market/actions/runs/52211284014"
         },
         {
           "label": "최근 스캔 커밋",
-          "url": "https://github.com/Kingtaewook/k-market/commit/54bde551f8b050553e1e231c1cf5dd21ecb8f396"
+          "url": "https://github.com/Kingtaewook/k-market/commit/30b6bfb0937a15ba4765c321a1402d26024df277"
         }
       ]
     },
@@ -475,34 +475,41 @@
       "siteUrl": "https://kingtaewook.github.io/k-market/",
       "private": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-28 11:30",
+      "pushedAt": "2026-12-28 11:41",
       "latestCommit": {
-        "sha": "54bde55",
-        "message": "황금봉 고속 스캔 2026-12-28 11:30",
-        "date": "2026-12-28 11:30",
-        "url": "https://github.com/Kingtaewook/k-market/commit/54bde551f8b050553e1e231c1cf5dd21ecb8f396"
+        "sha": "30b6bfb",
+        "message": "황금봉 고속 스캔 2026-12-28 11:41",
+        "date": "2026-12-28 11:41",
+        "url": "https://github.com/Kingtaewook/k-market/commit/30b6bfb0937a15ba4765c321a1402d26024df277"
       },
       "latestRun": {
-        "name": "⚡ 황금봉 고속 스캔 (장중 5분마다)",
-        "status": "in_progress",
-        "conclusion": "진행 중",
-        "updatedAt": "12-28 11:40",
-        "url": "https://github.com/Kingtaewook/k-market/actions/runs/52211151737"
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "updatedAt": "12-28 11:42",
+        "url": "https://github.com/Kingtaewook/k-market/actions/runs/52211284014"
       },
       "todayRuns": {
-        "total": 63,
-        "success": 50,
+        "total": 64,
+        "success": 52,
         "failure": 3,
         "cancelled": 5,
-        "running": 5
+        "running": 4
       },
       "todayByName": {
+        "pages build and deployment": {
+          "total": 27,
+          "success": 26,
+          "failure": 0,
+          "cancelled": 1,
+          "running": 0
+        },
         "⚡ 황금봉 고속 스캔 (장중 5분마다)": {
           "total": 21,
-          "success": 20,
+          "success": 21,
           "failure": 0,
           "cancelled": 0,
-          "running": 1
+          "running": 0
         },
         "주가 데이터 자동 갱신": {
           "total": 13,
@@ -510,13 +517,6 @@
           "failure": 3,
           "cancelled": 4,
           "running": 2
-        },
-        "pages build and deployment": {
-          "total": 26,
-          "success": 25,
-          "failure": 0,
-          "cancelled": 1,
-          "running": 0
         },
         "큰 체결 집계 (장중 실시간)": {
           "total": 2,
@@ -694,7 +694,7 @@
     {
       "name": "황금봉 고속 스캔 (5분)",
       "state": "ok",
-      "text": "오늘 성공 20회 · 최근 12-28 11:40"
+      "text": "오늘 성공 21회 · 최근 12-28 11:42"
     },
     {
       "name": "황금봉 알림 루틴",
@@ -736,9 +736,9 @@
       "id": "actions",
       "label": "GitHub Actions",
       "type": "real",
-      "value": 87,
+      "value": 88,
       "state": "warn",
-      "text": "오늘 67회 · 성공 54 · 실패 3"
+      "text": "오늘 68회 · 성공 56 · 실패 3"
     },
     {
       "id": "collect",
@@ -765,8 +765,8 @@
     "ondalPostLimit": 3,
     "archiveCount": 143,
     "nextPostAt": "11:23",
-    "actionsTotal": 67,
-    "actionsSuccess": 54,
+    "actionsTotal": 68,
+    "actionsSuccess": 56,
     "actionsFailure": 3
   }
 }
