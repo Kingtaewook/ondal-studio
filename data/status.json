@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T11:32:01+09:00",
-  "generatedLabel": "2026-12-28 11:32",
+  "generatedAt": "2026-12-28T11:41:03+09:00",
+  "generatedLabel": "2026-12-28 11:41",
   "sourceNote": "GitHub 공개 API 실제 조회 + 오늘 작업 기록 기준 (비공개·개인 정보 제외)",
   "projects": [
     {
@@ -126,7 +126,7 @@
         },
         {
           "label": "실행 기록 보기",
-          "url": "https://github.com/Kingtaewook/k-market/actions/runs/52210028351"
+          "url": "https://github.com/Kingtaewook/k-market/actions/runs/52211151737"
         },
         {
           "label": "최근 스캔 커밋",
@@ -144,7 +144,7 @@
       "updatedLabel": "2026-12-28 11:32",
       "statusLabel": "확인 대기",
       "steps": [
-        "오늘 '주가 데이터 자동 갱신' 집계 — 성공 4 · 실패 3 · 취소 4 · 진행 중 1",
+        "오늘 '주가 데이터 자동 갱신' 집계 — 성공 4 · 실패 3 · 취소 4 · 진행 중 2",
         "같은 시간대 중복 실행은 자동 취소(4건)되어 5분 스캔에는 영향이 없습니다",
         "실패 3건의 오류 메시지를 아직 보지 못했습니다 — 실행 기록에서 확인이 필요합니다",
         "확인이 끝나면 다음 5분 스캔부터 정상 여부를 다시 봅니다"
@@ -483,40 +483,40 @@
         "url": "https://github.com/Kingtaewook/k-market/commit/54bde551f8b050553e1e231c1cf5dd21ecb8f396"
       },
       "latestRun": {
-        "name": "pages build and deployment",
-        "status": "completed",
-        "conclusion": "success",
-        "updatedAt": "12-28 11:31",
-        "url": "https://github.com/Kingtaewook/k-market/actions/runs/52210028351"
+        "name": "⚡ 황금봉 고속 스캔 (장중 5분마다)",
+        "status": "in_progress",
+        "conclusion": "진행 중",
+        "updatedAt": "12-28 11:40",
+        "url": "https://github.com/Kingtaewook/k-market/actions/runs/52211151737"
       },
       "todayRuns": {
-        "total": 61,
+        "total": 63,
         "success": 50,
         "failure": 3,
         "cancelled": 5,
-        "running": 3
+        "running": 5
       },
       "todayByName": {
+        "⚡ 황금봉 고속 스캔 (장중 5분마다)": {
+          "total": 21,
+          "success": 20,
+          "failure": 0,
+          "cancelled": 0,
+          "running": 1
+        },
+        "주가 데이터 자동 갱신": {
+          "total": 13,
+          "success": 4,
+          "failure": 3,
+          "cancelled": 4,
+          "running": 2
+        },
         "pages build and deployment": {
           "total": 26,
           "success": 25,
           "failure": 0,
           "cancelled": 1,
           "running": 0
-        },
-        "⚡ 황금봉 고속 스캔 (장중 5분마다)": {
-          "total": 20,
-          "success": 20,
-          "failure": 0,
-          "cancelled": 0,
-          "running": 0
-        },
-        "주가 데이터 자동 갱신": {
-          "total": 12,
-          "success": 4,
-          "failure": 3,
-          "cancelled": 4,
-          "running": 1
         },
         "큰 체결 집계 (장중 실시간)": {
           "total": 2,
@@ -694,7 +694,7 @@
     {
       "name": "황금봉 고속 스캔 (5분)",
       "state": "ok",
-      "text": "오늘 성공 20회 · 최근 12-28 11:31"
+      "text": "오늘 성공 20회 · 최근 12-28 11:40"
     },
     {
       "name": "황금봉 알림 루틴",
@@ -738,7 +738,7 @@
       "type": "real",
       "value": 87,
       "state": "warn",
-      "text": "오늘 65회 · 성공 54 · 실패 3"
+      "text": "오늘 67회 · 성공 54 · 실패 3"
     },
     {
       "id": "collect",
@@ -765,7 +765,7 @@
     "ondalPostLimit": 3,
     "archiveCount": 143,
     "nextPostAt": "11:23",
-    "actionsTotal": 65,
+    "actionsTotal": 67,
     "actionsSuccess": 54,
     "actionsFailure": 3
   }
