@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: refresh-status
@@ -31,11 +30,9 @@ jobs:
         run: python3 .github/scripts/refresh_status.py
 
       - name: 변경 시 커밋
-        id: commit
         run: |
           if git diff --quiet -- data/status.json; then
             echo "변경 없음"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -43,15 +40,4 @@ jobs:
           git add data/status.json
           git commit -m "chore: 상태 스냅샷 자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
           git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      - name: GitHub Pages 다시 빌드 요청
-        if: steps.commit.outputs.changed == 'true'
-        run: |
-          code=$(curl -sS -o /tmp/pages.json -w "%{http_code}" -X POST \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/${{ github.repository }}/pages/builds")
-          echo "pages build HTTP $code"
-          if [ "$code" != "201" ] && [ "$code" != "409" ]; then cat /tmp/pages.json; fi
+          # 이 push 가 GitHub Pages 빌드(main 브랜치 루트)를 자동으로 다시 돌립니다.
