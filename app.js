@@ -35,7 +35,8 @@
   ];
 
   const LIVE_REPOS = ['k-market', 'kingtaewook.github.io', 'morning-radar', 'benefit-radar'];
-  const LIVE_TTL = 5 * 60 * 1000;
+  const LIVE_TTL = 15 * 60 * 1000; // 로그인 없이 쓰는 GitHub API 한도(시간당 60회)를 아끼려고 15분 캐시
+  const LIVE_FAIL_TTL = 5 * 60 * 1000;
 
   /* ---------- 상태 ---------- */
   let data = null;
@@ -139,10 +140,14 @@
     if (!data) return;
     if (!force) {
       const cached = load(LS.live, null);
-      if (cached && cached.payload && Date.now() - cached.ts < LIVE_TTL) {
-        applyLive(cached.payload);
-        setSnapshotSource('live', cached.ts);
-        renderAll();
+      if (cached && Date.now() - cached.ts < (cached.fail ? LIVE_FAIL_TTL : LIVE_TTL)) {
+        if (cached.payload) {
+          applyLive(cached.payload);
+          setSnapshotSource('live', cached.ts);
+          renderAll();
+        } else {
+          setSnapshotSource('fallback');
+        }
         return;
       }
     }
@@ -191,6 +196,7 @@
       setSnapshotSource('live', Date.now());
       renderAll();
     } catch (e) {
+      save(LS.live, { ts: Date.now(), payload: null, fail: true });
       setSnapshotSource('fallback');
     }
   }
@@ -822,6 +828,9 @@
   /* ---------- 시작 ---------- */
   async function init() {
     bindStatic();
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
     try {
       const res = await fetch('data/status.json?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -838,12 +847,6 @@
     setSnapshotSource('base');
     autoGrow($('#queueInput'));
     fetchLive(false);
-
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      });
-    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -11,7 +11,7 @@ const CORE = [
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
   './favicon.svg',
-  './favicon-32.png'
+  './assets/favicon-32.png'
 ];
 
 self.addEventListener('install', (event) => {
